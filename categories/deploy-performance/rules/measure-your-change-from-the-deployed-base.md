@@ -47,3 +47,10 @@ builds in which one record changes. Limit the change marker embedded in each
 document to that page's inputs. Keep the group-wide inventory marker where
 recovery validates the full group. Check both publication size and recovery
 compatibility with the same local build outputs.
+
+Apply the same comparison to scripts with content hashes in their names.
+Change a leaf feature in two otherwise identical local builds and trace any
+changed shared entry back to its dependency. Keep feature code out of manual
+chunks used by unrelated pages. Confirm the feature still works in the built
+browser app and count the pages that genuinely load it. The first rollout of
+the split can still rewrite a shared entry as references move.
