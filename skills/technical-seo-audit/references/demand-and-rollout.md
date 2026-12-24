@@ -1,0 +1,23 @@
+# From a platform report to a decision
+
+## Separate the questions
+
+1. Is the correct public URL served? Capture the HTTP response, first HTML, actual canonical, crawler directives and internal links. Keep a stable sample across homepage, service, category, detail and editorial pages. Keep archived and account URLs as negative controls.
+2. Did the search engine index it? Read the indexed URL record, selected canonical and crawl date. Log live eligibility, sitemap read date, submission receipt and search appearance independently.
+3. Did the right buyer see it? Compare equal complete periods with identical search type, property, country and device filters. Use the property chart for totals. Keep page aggregates and AI reports separate. Some queries are omitted. Verify each query/landing-page pair with a filtered report or joint export. Never join two rankings by row order.
+4. What action follows? When a supplier query lands on a guide, check service-page coverage before rewriting the guide. When a relevant page ranks well but attracts few clicks, test one title or summary against a baseline and comparable unchanged pages. Report counts and change dates alongside rates. Check results after 7 and 28 days. Attribute only submitted, deduplicated inquiries to known sources. No inferred buyer identities.
+
+## Triangulate Bing
+
+- In Webmaster Tools separate site-restricted lookups from acquisition demand. List dates and the filters used. A site query can account for all reported impressions.
+- Compare Site Explorer totals with folder drilldowns and exact URL exports. Counts can disagree. A URL blocked by robots can still have an older index entry. Do not assign an unmatched warning to it just to balance totals. A Site Scan is a different sample.
+- Check the union of child sitemaps and the platform's last successful read. Parent and child counts overlap. A current site can contain more URLs than an earlier platform snapshot.
+- IndexNow receipts, local dry runs and the sender's execution log answer different questions. Compare per-day volumes, changed URLs and sender before enabling a second sender. Preserve a durable baseline, coalesce unchanged/repeated deliveries and verify one genuine change with a receipt. See [IndexNow](https://www.indexnow.org/documentation).
+
+## Prove an edge migration before changing the main domain
+
+Test a narrow non-indexable host. Keep path, query order and escaping. Compare GET and HEAD and check the real HTTPS destination, certificate and body. Watch for transient 307 or cached HTTP 200 during propagation. Re-test a cold URL and a warm URL with changed query parameters. Verify redirects before and after a cache hit. Check unsafe methods only against an isolated inert route. Check role-based access and freshness of withdrawn media. Compare route versus domain headers, provider defaults and cache keys. Establish a rollback and check deployment and restore tools still recognize the new transport. Do not copy test noindex into production.
+
+## Update the playbook
+
+Record the symptom, source and date, competing explanations, discriminating test, result, limits and recheck condition. Keep local customer values in the project. Retain contrary observations. Upgrade shared guidance only when its preconditions can be stated and demonstrated. Cross-check against [Search Console performance](https://support.google.com/webmasters/answer/7576553) and [Google redirect behavior](https://developers.google.com/search/docs/crawling-indexing/301-redirects) when vendor behavior changes.
