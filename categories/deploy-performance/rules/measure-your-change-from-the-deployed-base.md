@@ -35,3 +35,22 @@ branch.
 
 - 2026-11-11 (`channel` #82) — branch based on `test`; the PR's lint failure came from
   release-branch files outside the diff.
+- Follow-up — two website deliveries from the same feature branch finished in
+  about 23 and 45 minutes. A matching branch name does not hold the artifact
+  delta or transfer conditions constant. Compare the exact deployed SHA and
+  speed-up commits, changed paths and bytes, backup reuse, upload batches,
+  provider retries and verification time. Use archived artifacts for this
+  comparison before considering another release.
+
+If a shared revision changes many otherwise identical pages, compare two complete
+builds in which one record changes. Limit the change marker embedded in each
+document to that page's inputs. Keep the group-wide inventory marker where
+recovery validates the full group. Check both publication size and recovery
+compatibility with the same local build outputs.
+
+Apply the same comparison to scripts with content hashes in their names.
+Change a leaf feature in two otherwise identical local builds and trace any
+changed shared entry back to its dependency. Keep feature code out of manual
+chunks used by unrelated pages. Confirm the feature still works in the built
+browser app and count the pages that genuinely load it. The first rollout of
+the split can still rewrite a shared entry as references move.
