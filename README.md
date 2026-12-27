@@ -15,6 +15,28 @@ once. The journal hook captures fix-commits per-device-per-repo; consolidation c
 be run on any device and pushes to the same mirror, so the curated rule set stays
 unified across machines even though each device has its own local backlog.
 
+## Use the website checks in another project
+
+Choose a reviewed revision of this repository. Each of the following folders
+is a standalone skill. Give the agent its entry file and the entire adjacent
+`references/` directory.
+
+- [Technical SEO](skills/technical-seo-audit/SKILL.md) covers discovery, reports, demand and migrations.
+- [Web performance](skills/web-performance-audit/SKILL.md) covers page speed, browser file transfers, batch operations and recovery.
+
+An agent that reads files can open the entries directly in the checkout.
+For project discovery, link the complete folders into the project's
+`.agents/skills/` or `.claude/skills/` directory. Keep existing installations
+intact. Record the chosen revision in the project and verify the resolved
+path before use. A project pin takes precedence over a personal copy.
+The workflow plugin and a search account are optional for local checks.
+
+Try a public library site. Its reading guide loads, the events feed fails,
+and a staff-only PDF opens in a tab. The audit should keep the working guide
+in the sample, mark events unavailable and check an actual file save with
+an authorized test account. For a static guide without a feed, skip the feed
+probe. Keep the site's addresses, report exports and deployment choices local.
+
 ## Fresh-machine setup (one command)
 
 ```bash
