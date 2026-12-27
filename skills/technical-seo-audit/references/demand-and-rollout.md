@@ -21,3 +21,9 @@ Test a narrow non-indexable host. Keep path, query order and escaping. Compare G
 ## Update the playbook
 
 Record the symptom, source and date, competing explanations, discriminating test, result, limits and recheck condition. Keep local customer values in the project. Retain contrary observations. Upgrade shared guidance only when its preconditions can be stated and demonstrated. Cross-check against [Search Console performance](https://support.google.com/webmasters/answer/7576553) and [Google redirect behavior](https://developers.google.com/search/docs/crawling-indexing/301-redirects) when vendor behavior changes.
+
+## When a sitemap suddenly stops parsing
+
+Check each response status and content type before parsing the body. Preserve identity, protocol, time and a safe error category. Read the parent and each child separately. Report a failed child as unavailable, never as an empty list or a deletion event. Hold any change notifications until a trustworthy full snapshot is available. Compare representative HTML and public data from a second location. Revalidate before submitting a repaired sitemap.
+
+Keep repeated X-Robots-Tag headers separately. Apply global and crawler-specific restrictions together for each intended engine. A restriction for one crawler cannot protect a staging site from all others. Include a scoped directive without whitespace after the colon and an independent unscoped header in regression tests. Check the initial page as well as the platform's latest record. See [Google's robots directives](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag).
