@@ -2,6 +2,12 @@
 
 ## Separate the questions
 
+Establish publication intent independently of the page under test. Compare the
+approved host, environment, audience and expected URL list with the generated
+pages. An accidentally public preview can agree with its own canonical links
+and sitemap. Test one expected public URL and one deliberate exclusion when
+both exist. If intent is unknown, report the exposure and leave changes pending.
+
 1. Is the correct public URL served? Capture the HTTP response, first HTML, actual canonical, crawler directives and internal links. Keep a stable sample across homepage, service, category, detail and editorial pages. Keep archived and account URLs as negative controls.
 2. Did the search engine index it? Read the indexed URL record, selected canonical and crawl date. Log live eligibility, sitemap read date, submission receipt and search appearance independently.
 3. Did the intended audience see it? Compare equal complete periods with identical search type, property, country and device filters. Use the property chart for totals. Keep page aggregates and AI reports separate. Some queries are omitted. Verify each query/landing-page pair with a filtered report or joint export. Never join two rankings by row order.

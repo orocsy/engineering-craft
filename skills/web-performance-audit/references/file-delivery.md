@@ -24,6 +24,13 @@ and retry count. Keep private addresses, credentials and raw files out of report
    fixture. Verify the permitted application's actual readback and a separate
    unauthenticated or wrong-account denial for private data. For an application
    proxy, test its access checks and server-side storage separately.
+5. In routine browser tests choose the smallest valid file that exercises the
+   intended path. If the client switches transports above a size threshold,
+   cross it and inspect the actual destination. Watch for either success or a
+   visible error under one deadline. Report the error as soon as it appears.
+   Use a separate, configurable near-limit case to test capacity. A live test
+   that writes files needs an explicit target and permission to create and
+   clean up the fixtures. Check both before dispatch and in the test itself.
 
 [Browser cross-origin requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)
 
@@ -41,6 +48,10 @@ and retry count. Keep private addresses, credentials and raw files out of report
   saves a bounded blob, check the response before saving and revoke the object
   URL after use. Test an expired session and a non-ASCII filename. Preserve any
   original access restrictions. A preview-only feature needs no download test.
+- If the browser test fails, isolate authorization, fetching and saving. With a
+  test save function, verify that the intended name and bytes reach it once on
+  success and that a denied or interrupted fetch never calls it. Repeat in the
+  browser to catch popup blocking and inline display.
 
 [Attachment filenames](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition)
 and [browser download events](https://playwright.dev/docs/downloads).

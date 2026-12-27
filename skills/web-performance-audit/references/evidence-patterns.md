@@ -39,6 +39,7 @@ project. Recheck when the transport, framework, region, data or deployment chang
 
 ### Cache, publication and release
 
+- For a build cache, time lookup, download, verification, extraction and saving alongside the work avoided. Compare a cold miss, a warm hit and a changed input. A successful hit can still cost more than rebuilding. Confirm the same intended output and a working rebuild after a missing or unreadable cache.
 - Trace the actual serving decision. A base reference count may exclude committed changes. Check the effective references, object identity and current access before treating an asset as unused. Try a withdrawn item and a replacement under the same logical identifier. Cache only verified bytes within the allowed visibility and expiry policy. Count storage reads on cold and warm instances and actual repeat browser visits.
 - Trace each release from its source and accepted package manifest to the live response. Verify page identity along with hashes of complete decoded first-party responses. Check executable debug code, fixtures, maps and generated inputs. Separate browser resources from a server bundle. A smaller server package can leave all browser files identical and startup measurements inconclusive.
 - Compare a clean build, the exact deployed inventory and the previous version. A static dependency graph misses runtime URLs. Check dynamic imports, direct links, cached tabs and rollback before retiring old files. A source deletion and removal of an already served URL require separate decisions.
