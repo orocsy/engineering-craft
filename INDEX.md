@@ -83,6 +83,9 @@ and both fixes are now part of the doctrine:
 | You COLLECT a value that must constrain later behaviour — allergy, consent, tenant scope, age gate, quiet hours, entitlement | **grep-for-siblings/collected-constraint-must-reach-every-consumer** (the largest single cluster in the corpus; the dropped value was an allergy) |
 | `.github/workflows/deploy*`, `docker compose up`, `docker save`, `workflow_run`, `GHCR`/registry pull, `ssh-action`/`scp-action`, `.dockerignore`, deploy-time `npx` | **deploy-delivery** (+ tooling-footguns for the CLI scars) |
 | A job with `environment:` or a deploy step, in a workflow that is a SIBLING of the test workflow rather than its descendant | **deploy-delivery/deploy-must-be-causal-descendant-not-concurrent-sibling** |
+| Sitemap errors, crawlability, search reports, traffic quality or a domain migration | [Technical SEO audit](skills/technical-seo-audit/SKILL.md) |
+| Slow page, delayed interaction, or backend bottleneck | [Web performance audit](skills/web-performance-audit/SKILL.md) |
+| File upload, private preview, failed download, bulk import, ambiguous write or resumable job | [File delivery and recovery](skills/web-performance-audit/references/file-delivery.md) + concurrency-cas for guarded writes |
 | A slow deploy, upload batch size/parallelism, "skip unchanged", verify-after-write loops, cleanup polling, deploy runner location | **deploy-performance** (never at the cost of any **deploy-delivery** rule) |
 | `timeout-minutes`, an SDK/upload timeout constant, a deploy step that failed with a redacted error; "Re-run failed jobs" on a job that backs up state before mutating it | **deploy-delivery/timeout-above-measured-duration** + **deploy-delivery/rerun-must-not-overwrite-the-before-backup** |
 | `forgot-password`, `reset-password`, `otp`, `jwt`, `session`, `tokenVersion` | concurrency-cas + enumeration-safety + auth-otp checklist |
@@ -202,7 +205,7 @@ and both fixes are now part of the doctrine:
 
 | Category | Rules | One-line |
 |----------|-------|----------|
-| deploy-performance | 14 | Make a correct pipeline fast without weakening it: time the real run first; parallelize long-link uploads to the measured link cap; re-read only after a write; bounded concurrency that drains on failure; skip unchanged artifacts only on byte-exact proof with a self-validating deployed-by marker; raise concurrency only inside the existing recovery unit; bounded waits for eventual consistency; gate the first write, not read-only preparation; re-measure after every lever; drop `needs:` edges that carry nothing; measure from the deployed base; keep CI fan-out below the runner limit; keep run identity out of durable copies; start deadlines when the work starts, not when it is queued. Born from channel's deploy speed-up (2026-11): deploy job 79 → 15 min, a 533-page delivery 43.7 → 24.5 min. |
+| deploy-performance | 14 | Make a correct pipeline fast without weakening it: time the real run first; parallelize long-link uploads to the measured link cap; re-read only after a write; bounded concurrency that drains on failure; skip unchanged artifacts only on byte-exact proof with a self-validating deployed-by marker; raise concurrency only inside the existing recovery unit; bounded waits for eventual consistency; gate the first write, not read-only preparation; re-measure after every lever; drop `needs:` edges that carry nothing; measure from the deployed base; keep CI fan-out below the runner limit; keep run identity out of durable copies; start deadlines when the work starts, not when it is queued. |
 
 ### Data & interchange
 
@@ -245,11 +248,6 @@ Decay applies when a rule isn't referenced in `knowledgeReferences` for the time
 | draft | persistent unreferenced + Lint flag | archived (moved out of active index) |
 
 Run `/dev-pipeline:consolidate-lessons` (every 2 days via launchd reminder) to apply decay.
-
-## Website audit skills
-
-- [Technical SEO audit](skills/technical-seo-audit/SKILL.md) for crawlability, search platform reports and indexing evidence.
-- [Web performance audit](skills/web-performance-audit/SKILL.md) for browser and backend latency, controlled comparisons and production validation.
 
 ## How to read this skill
 

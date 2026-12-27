@@ -4,7 +4,7 @@ Use this checklist when a baseline looks unusually fast, when a fix moves work t
 
 ## 1. Verify the journey before timing it
 
-Write one expected outcome per step. A buyer should see the intended product, open another photo, select a variant and reach the correct enquiry form. Compare the expected content identifier and nonempty response shape as well as HTTP status. Probe a static document, its data source, a current image and a server-rendered page independently. A cached document can survive a suspended API. A small error response can look very fast.
+Write one expected outcome per step. For example, a reader should see the right course, open the lesson and reach its exercise. Probe only dependencies the journey actually uses. A static page can be complete without an API. Compare the expected content identifier and nonempty response shape as well as HTTP status. Probe a static document, its data source, a current image and a server-rendered page independently. A cached document can survive a suspended API. A small error response can look very fast.
 
 Record failed journeys alongside timings. Never replace outages with zero duration or silently drop all failures. If an input fails, continue independent checks, mark dependent results unknown, and pause rollout. Save safe error categories and request times, without tokens, submitted details or raw account responses. Recheck from a second location when transport is in doubt.
 
@@ -16,7 +16,7 @@ Record failed journeys alongside timings. Never replace outages with zero durati
 | Hidden gallery transfers large files | Count bytes by user action before and after moving full variants behind intent. Check touch, keyboard, zoom, back navigation and failed fetch. | The correct first image still arrives early and opening the next photo is responsive. |
 | Interaction is slow | Split input delay, handler and presentation. Identify the long task before splitting a bundle. Include first open and subsequent opens. | User sees immediate feedback, retry works and delay was not moved to the first click. |
 | Slow mobile or overseas traffic | Fix region, device, browser version, throttle, build, data, compression and cache state. Compare delivery paths with and without edge hits. | The same URL serves the right bytes, even after a release or withdrawal. No shared caching of private assets. |
-| No field data | Use an isolated browser and trace, then first-party aggregate measurements with the site's consent controls. | Field results include sample count, period, device class and missing metrics. Do not label lab results as field results. |
+| No field data | Use an isolated browser and trace, then first-party aggregate measurements with the site's consent controls. | Report period, device class, sample count when available and missing metrics. Exclude missing interactions from latency samples. Derive percentiles from pooled observations or mergeable distributions, never by averaging daily percentiles. Do not label lab results as field results. |
 
 Keep one row per pair with run ID, UTC, route class, network, cache, version, success, LCP element and timings. Alternate order. Set the primary metric and interaction guardrails before running. Report paired deltas, median and slow tail, including counterexamples. Repeat with a new window if normal variation can reverse the sign. A smaller bundle is evidence of bytes saved, not a percentage improvement in page speed.
 

@@ -1,36 +1,13 @@
 ---
 name: engineering-craft
-description: |
-  Distilled engineering craft from real production work — defensive patterns, frontend state,
-  portable artifacts, workflow discipline, tooling footguns, library-choice reflexes, and process
-  habits. Auto-grows from a journal of review-fix commits via /dev-pipeline:consolidate-lessons.
-  USE THIS PROACTIVELY when designing or reviewing ANY of:
-  authentication, password reset, OTP, single-use tokens, session invalidation, multi-tenant queries,
-  endpoints that must not leak account existence, environment variables, third-party API integrations
-  (Resend/Twilio/Stripe/OAuth), security secrets, anything that mutates shared state from >1 entry
-  point, anything where two concurrent requests could interleave, branch creation, self-review before
-  push, gh CLI usage with secrets, choosing between hand-rolling vs. library functions for parsing/
-  validation/dates/URLs, exact export/import, multi-user E2E identity, source provenance at
-  handoff, post-merge deploy verification, commit message style.
-  ALSO for FastAPI/Python services: app factory, exception handlers and error envelopes, request
-  IDs, health checks, uv workspace test environments, and validating responses against an
-  OpenAPI/JSON Schema contract.
-  ALSO use whenever you ADD a member to an existing family (a new case in a dispatcher, a new route
-  serving an existing data class), whenever you write or rely on a CHECK (contract probe, grep-based
-  scan, skipped test, `as T` on remote data), whenever a deploy job's relationship to the test job
-  matters, whenever a form or interactive surface has a no-JS state, and whenever a collected value
-  must constrain later behaviour.
-  Trigger keywords: forgot-password, reset-password, otp, jwt, token, hmac, single-use, consume,
-  invalidate, race, cas, compare-and-swap, lua, updateMany, optimistic, lock, tenantId, findFirst,
-  enumeration, timing-oracle, env.schema, deploy.yml, third-party API key, gh secret, branch from
-  main, self-review, code-reviewer, regex, parseISO, hand-rolled, hand-write a, hex color, URL host,
-  webhook dedupe, payment SDK, event.account, terminal event, sensitive-field classification,
-  headRevision, expectedRevision, exact round-trip, canonical artifact, identity header,
-  provider entitlement, where is the repo, saved vs deployed,
-  finalize, completeUpload, activate, settle, publish, claim, status transition, new case in switch,
-  contract probe, verify- script, containsAll, test.skip, describe.skip, xit, as T, res.json(),
-  JSON.parse, localStorage, workflow_run, needs:, deploy gating, <form> method, noscript,
-  progressive enhancement, allergy, dietary restriction, consent flag, entitlement, quiet hours.
+description: >-
+  Use when designing, implementing or reviewing authentication, session revocation,
+  tenant isolation, concurrency, retries, webhooks, credentials, provider APIs,
+  configuration, deployment, or recovery. Covers Python services, frontend state,
+  forms, exact artifact handoff, SEO, page performance, uploads and downloads.
+  Apply when adding a route or handler to an existing family, changing a data
+  contract, checking a release, or verifying that a test detects a real failure.
+  Read INDEX.md to choose the relevant category or standalone website audit.
 license: MIT
 metadata:
   author: luxebook
@@ -42,7 +19,7 @@ metadata:
     workflow, tooling-footguns, library-choice, process, frontend, deploy-delivery,
     observability, auth-identity, and portable-artifacts.
   source-incidents: PR#85 (5 review rounds, 11 findings), PR#86 (deploy regression), PR#87 (CORS), PR#59 (libraries first), PR#37 (push-back-on-reviews), PR#66 (5 rounds), PR#79 (deferred P2 cascade), PR#31 (broken hook), 2026-05 PDF digest, May 2026 cutover (gh secret), 196-commit fix-history mining (2026-05-12), architecture-builder consolidation (2026-08-01)
-  rule-count: 114
+  rule-count: 120
   category-count: 26
   last-mined: 2026-05-12
 ---
@@ -67,6 +44,8 @@ Rules are organized into TWO macro-groups:
 
 | Situation | Mandatory categories to consult |
 |-----------|--------------------------------|
+| Search discovery, sitemap, redirects or search performance | [Technical SEO audit](skills/technical-seo-audit/SKILL.md) |
+| Page and API latency, bulk jobs, uploads, previews or downloads | [Web performance audit](skills/web-performance-audit/SKILL.md) |
 | Auth, OTP, password reset, session, JWT | concurrency-cas, enumeration-safety, silent-no-op-integrations |
 | Endpoint that must not reveal account existence | enumeration-safety |
 | Mutating shared state from >1 entry point | concurrency-cas |
